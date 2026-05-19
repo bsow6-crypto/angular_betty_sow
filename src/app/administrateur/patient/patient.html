@@ -1,0 +1,30 @@
+<div *ngIf="title == 'Patients'; else notFound">
+  <h5>{{ title }}</h5>
+</div>
+
+<ng-template #notFound>
+  <h3>Titre introuvable</h3>
+</ng-template>
+
+<tbody>
+  @for (item of Patients2; track $index) {
+    <tr>
+      <th scope="row">{{ $index + 1 }}</th>
+      <td>{{ item.prenom }}</td>
+      <td>{{ item.nom }}</td>
+      <td>{{ item.mail }}</td>
+      <td>{{ item.age }}</td>
+      <td>
+        <button class="btn btn-primary" (click)="editPatient(item)">
+          Modifier
+        </button>
+
+        |
+
+        <button class="btn btn-danger" (click)="deletePatient(item.id)">
+          Supprimer
+        </button>
+      </td>
+    </tr>
+  }
+</tbody>
